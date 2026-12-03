@@ -1,0 +1,22 @@
+name: Python CI/CD
+on: [push]
+
+jobs:
+  # BƯỚC 1: CI - Kiểm tra code tự động
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m py_compile app.py
+
+  # BƯỚC 2: CD - Tự động triển khai lên Server (chỉ chạy khi Bước 1 thành công)
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Server
+        run: echo "Đang tự động đẩy bản cập nhật qr_mimi lên Server…”
